@@ -1,0 +1,25 @@
+---
+Name: webcronjob
+---
+SilverStripe\Cli\Sake:
+  commands:
+    webcron-work: Kalakotra\WebCronjob\Command\WorkCommand
+---
+Name: webcronjob-routes
+After:
+  - '#rootroutes'
+  - '#coreroutes'
+---
+SilverStripe\Control\Director:
+  rules:
+    'webcron': Kalakotra\WebCronjob\Control\WebCronController
+---
+Name: webcronjob-basicauth
+After:
+  - '#coresecurity'
+---
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\Security\BasicAuthMiddleware:
+    properties:
+      URLPatterns:
+        '#^webcron([/?]|$)#i': false
